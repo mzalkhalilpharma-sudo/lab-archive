@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل تركيبات صيدليات خليل</title>
+  <!-- Google Font: Cairo for crisp Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            khalil: {
+              red: '#b91c1c',
+              redDark: '#991b1b',
+              navy: '#1e3a8a',
+              navyDark: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #fef2f2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle scrollbar for horizontal pills */
+    .pills-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .pills-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    .pills-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .pills-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Central Showcase Glow & Animation */
+    .center-circle-glow {
+      box-shadow: 0 20px 50px -12px rgba(30, 58, 138, 0.25), 0 0 0 8px rgba(255, 255, 255, 0.9), 0 0 35px rgba(185, 28, 28, 0.14);
+    }
+
+    .bubble-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .bubble-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Subtle pulse for pointer dots */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+    .pulse-dot {
+      transform-origin: center;
+      animation: pulseDot 2.4s infinite ease-in-out;
+    }
+
+    /* Fade-in transition when switching items */
+    @keyframes showcaseIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .showcase-animate {
+      animation: showcaseIn 0.3s ease-out;
+    }
+
+    /* Desktop Infographic Stage */
+    @media (min-width: 1024px) {
+      .infographic-stage {
+        position: relative;
+        width: 100%;
+        max-width: 1120px;
+        height: 670px;
+        margin: 0 auto;
+      }
+      .stage-center {
+        position: absolute;
+        top: 42%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 20;
+      }
+      .stage-bubble {
+        position: absolute;
+        z-index: 25;
+      }
+      .bubble-price {
+        top: 22px;
+        right: 36px;
+        width: 210px;
+        height: 210px;
+      }
+      .bubble-code {
+        top: 22px;
+        left: 36px;
+        width: 210px;
+        height: 210px;
+      }
+      .bubble-ingredients {
+        top: 258px;
+        right: 12px;
+        width: 250px;
+        min-height: 210px;
+      }
+      .bubble-use {
+        top: 258px;
+        left: 12px;
+        width: 250px;
+        min-height: 210px;
+      }
+      .bubble-instructions {
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 540px;
+        max-width: 92%;
+      }
+      .bubble-instructions:hover {
+        transform: translateX(-50%) translateY(-4px);
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-khalil-red to-khalil-redDark text-white flex items-center justify-center shadow-md border-2 border-khalil-navy/20 shrink-0">
+            <!-- Mortar & Pestle Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.5 4.5 14 9"/>
+              <path d="M4 10h16a1 1 0 0 1 1 1v1a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-1a1 1 0 0 1 1-1Z"/>
+              <path d="M8 19l-1 2h10l-1-2"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-khalil-navy leading-tight">
+              دليل تركيبات صيدليات خليل
+            </h1>
+            <p class="text-xs text-slate-500 font-semibold flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="dataSourceBadge">بيانات افتراضية مدمجة</span>
+              <span class="text-slate-300">|</span>
+              <span id="itemCountBadge">12 تركيبة</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Sheet Settings Button -->
+        <button onclick="openSettingsModal()" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-khalil-navy text-white text-xs font-bold shadow hover:bg-khalil-navyDark transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          الشيت
+        </button>
+      </div>
+
+      <!-- Search Bar + Settings Button -->
+      <div class="flex items-center gap-2.5 w-full md:w-auto">
+        <div class="relative flex-1 md:w-80 lg:w-96">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث بالاسم، الكود (سوفتك)، أو الاستخدام..."
+            class="w-full pr-11 pl-9 py-2.5 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-khalil-navy focus:ring-2 focus:ring-khalil-navy/20 outline-none text-sm font-semibold transition"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-khalil-red transition" title="مسح البحث">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button onclick="openSettingsModal()" class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-khalil-navy text-white text-sm font-bold shadow hover:bg-khalil-navyDark active:scale-95 transition shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          إعدادات الشيت
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Formula Pills -->
+    <div class="bg-slate-100/80 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2">
+        <button onclick="navigateItem(-1)" title="التركيبة السابقة" class="p-2 rounded-xl bg-white border border-slate-300 text-khalil-navy hover:bg-khalil-navy hover:text-white transition shrink-0 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+        <div id="pillsContainer" class="pills-scroll flex items-center gap-2 overflow-x-auto py-1 flex-1">
+          <!-- Pills rendered by JS -->
+        </div>
+        <button onclick="navigateItem(1)" title="التركيبة التالية" class="p-2 rounded-xl bg-white border border-slate-300 text-khalil-navy hover:bg-khalil-navy hover:text-white transition shrink-0 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN SHOWCASE ===================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-white rounded-3xl border border-slate-200 shadow-sm">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-red-50 text-khalil-red flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-extrabold text-slate-800 mb-2">لا توجد تركيبة مطابقة للبحث</h2>
+      <p class="text-slate-500 text-sm mb-5">جرب البحث باسم آخر أو برقم كود سوفتك مختلف.</p>
+      <button onclick="clearSearch()" class="px-5 py-2.5 rounded-xl bg-khalil-red text-white font-bold text-sm hover:bg-khalil-redDark transition">
+        عرض جميع التركيبات
+      </button>
+    </div>
+
+    <!-- Formula Showcase Area -->
+    <div id="showcaseArea" class="showcase-animate">
+
+      <!-- Selected Formula Header Title -->
+      <div class="text-center mb-4 lg:mb-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-khalil-red/10 text-khalil-red text-xs font-extrabold mb-2 border border-khalil-red/20">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.39 8.26L21 9.27L16.5 13.97L17.61 20.63L12 17.27L6.39 20.63L7.5 13.97L3 9.27L9.61 8.26L12 2Z"/>
+          </svg>
+          تركيبة معملية - صيدليات خليل
+        </span>
+        <h2 id="itemTitle" class="text-2xl sm:text-3xl lg:text-4xl font-black text-khalil-navy tracking-tight">
+          --
+        </h2>
+      </div>
+
+      <!-- Infographic Stage (SVG lines on Desktop + Centered Circle + Floating Bubbles) -->
+      <div class="infographic-stage">
+
+        <!-- Desktop SVG Pointer Lines -->
+        <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 1120 670" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Line: Top-Right (Price) -> Center Circle -->
+          <path d="M874 140 C 780 140, 740 190, 680 225" stroke="#059669" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="680" cy="225" r="6" fill="#059669" class="pulse-dot"/>
+
+          <!-- Line: Top-Left (Code & Volume) -> Center Circle -->
+          <path d="M246 140 C 340 140, 380 190, 440 225" stroke="#1e3a8a" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="440" cy="225" r="6" fill="#1e3a8a" class="pulse-dot"/>
+
+          <!-- Line: Middle-Right (Ingredients) -> Center Circle -->
+          <path d="M858 360 C 790 360, 760 325, 712 312" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="712" cy="312" r="6" fill="#b91c1c" class="pulse-dot"/>
+
+          <!-- Line: Middle-Left (Indications/Use) -> Center Circle -->
+          <path d="M262 360 C 330 360, 360 325, 408 312" stroke="#d97706" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="408" cy="312" r="6" fill="#d97706" class="pulse-dot"/>
+
+          <!-- Line: Bottom (Instructions) -> Center Circle -->
+          <path d="M560 515 L 560 442" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="560" cy="442" r="6" fill="#0f766e" class="pulse-dot"/>
+        </svg>
+
+        <!-- ===== CENTERPIECE: LARGE CIRCULAR IMAGE ===== -->
+        <div class="stage-center flex justify-center my-6 lg:my-0">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-[310px] lg:h-[310px] rounded-full center-circle-glow bg-white p-2 flex items-center justify-center overflow-hidden border-4 border-khalil-navy/15">
+            <img
+              id="itemImage"
+              src=""
+              alt="صورة التركيبة"
+              class="hidden w-full h-full object-cover rounded-full"
+              onerror="handleImageError()"
+            />
+            <!-- Default Placeholder when no image URL is provided -->
+            <div id="imagePlaceholder" class="w-full h-full rounded-full bg-gradient-to-br from-blue-50 via-white to-red-50 flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-khalil-navy/25">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-khalil-red to-khalil-redDark text-white flex items-center justify-center shadow-lg mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-11 h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18.5 4.5 14 9"/>
+                  <path d="M4 10h16a1 1 0 0 1 1 1v1a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-1a1 1 0 0 1 1-1Z"/>
+                  <path d="M8 19l-1 2h10l-1-2"/>
+                </svg>
+              </div>
+              <span class="text-sm font-extrabold text-khalil-navy">صيدليات خليل</span>
+              <span class="text-xs font-semibold text-slate-500 mt-1">تركيبة معملية معتمدة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== BUBBLES WRAPPER (Grid on Mobile/Tablet, Absolute on Desktop) ===== -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:contents">
+
+          <!-- 1. TOP-RIGHT BUBBLE: السعر (Price) -->
+          <div class="stage-bubble bubble-price bubble-card rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-5 flex flex-col items-center justify-center text-center shadow-xl border-4 border-white mx-auto w-52 h-52 sm:w-full sm:h-auto sm:rounded-3xl lg:w-[210px] lg:h-[210px] lg:rounded-full">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-100 mb-1">السعر</span>
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="itemPrice" class="text-5xl font-black leading-none">--</span>
+              <span class="text-base font-bold text-emerald-100">ج.م</span>
+            </div>
+            <span class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">
+              سعر البيع بالصيدلية
+            </span>
+          </div>
+
+          <!-- 2. TOP-LEFT BUBBLE: الكود والحجم (Code + Volume with One-Click Copy) -->
+          <div class="stage-bubble bubble-code bubble-card rounded-full bg-gradient-to-br from-khalil-navy to-blue-800 text-white p-5 flex flex-col items-center justify-center text-center shadow-xl border-4 border-white mx-auto w-52 h-52 sm:w-full sm:h-auto sm:rounded-3xl lg:w-[210px] lg:h-[210px] lg:rounded-full">
+            <span class="text-xs font-bold text-blue-200 mb-1">كود سوفتك</span>
+            <div id="itemCode" class="text-3xl font-black tracking-wider font-mono">--</div>
+            <button
+              onclick="copyCode()"
+              id="copyCodeBtn"
+              class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-khalil-navy text-xs font-extrabold shadow hover:bg-blue-50 active:scale-95 transition"
+              title="نسخ الكود"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copyBtnText">نسخ الكود</span>
+            </button>
+            <div class="mt-2 text-xs font-bold text-blue-100 bg-white/15 px-3 py-0.5 rounded-full">
+              الحجم: <span id="itemVolume">--</span>
+            </div>
+          </div>
+
+          <!-- 3. MIDDLE-RIGHT BUBBLE: المكونات الأساسية (Active Ingredients) -->
+          <div class="stage-bubble bubble-ingredients bubble-card rounded-3xl lg:rounded-[48px] bg-white border-2 border-red-200 p-5 shadow-lg flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-8 h-8 rounded-full bg-red-100 text-khalil-red flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+              </span>
+              <h3 class="text-sm font-extrabold text-khalil-red">المكونات الأساسية</h3>
+            </div>
+            <p id="itemIngredients" class="text-sm font-semibold text-slate-700 leading-relaxed">--</p>
+          </div>
+
+          <!-- 4. MIDDLE-LEFT BUBBLE: الاستخدام (Indications) -->
+          <div class="stage-bubble bubble-use bubble-card rounded-3xl lg:rounded-[48px] bg-white border-2 border-amber-200 p-5 shadow-lg flex flex-col justify-center">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <h3 class="text-sm font-extrabold text-amber-700">الاستخدام ودواعي الاستعمال</h3>
+            </div>
+            <p id="itemUse" class="text-sm font-semibold text-slate-700 leading-relaxed">--</p>
+          </div>
+
+          <!-- 5. BOTTOM BUBBLE: تعليمات الاستخدام والتحذيرات -->
+          <div class="stage-bubble bubble-instructions bubble-card sm:col-span-2 rounded-3xl lg:rounded-full bg-white border-2 border-teal-200 px-6 py-4 shadow-lg">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div class="flex-1">
+                <h3 class="text-sm font-extrabold text-teal-800 mb-0.5">تعليمات الاستخدام والتحذيرات</h3>
+                <p id="itemInstructions" class="text-sm font-semibold text-slate-700 leading-relaxed">--</p>
+                <div id="itemNotesWrapper" class="hidden mt-2 flex items-start gap-1.5 text-xs font-bold text-khalil-red bg-red-50 border border-red-200 rounded-xl px-3 py-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                  </svg>
+                  <span id="itemNotes">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center mt-auto">
+    <p class="text-xs sm:text-sm font-extrabold text-khalil-navy tracking-wide">
+      DEVELOPED BY MENA NAZIH <span class="text-khalil-red mx-1">|</span> صيدليات خليل
+    </p>
+  </footer>
+
+  <!-- ===================== SHEET SETTINGS MODAL ===================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-l from-khalil-navy to-blue-800 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <h3 class="font-extrabold text-lg">إعدادات الربط مع جوجل شيت</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-xl hover:bg-white/15 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="csvUrlInput" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+            رابط Google Sheets المنشور بصيغة CSV
+          </label>
+          <input
+            id="csvUrlInput"
+            type="url"
+            dir="ltr"
+            placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-khalil-navy focus:ring-2 focus:ring-khalil-navy/20 outline-none text-xs sm:text-sm font-mono"
+          />
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+          <p class="font-extrabold text-khalil-navy">طريقة الحصول على الرابط:</p>
+          <p>من داخل جوجل شيت اضغط <strong>ملف (File) ← مشاركة ← النشر على الويب (Publish to web)</strong> واختر صيغة <strong>CSV</strong> ثم انسخ الرابط وضعه هنا.</p>
+          <p class="font-extrabold text-khalil-navy pt-1">الأعمدة المطلوبة في الصف الأول:</p>
+          <code class="block bg-white border border-blue-200 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-khalil-red leading-relaxed">
+            الكود, الاسم, السعر, الحجم, المكونات, الاستخدام, التعليمات, رابط_الصورة, ملاحظات
+          </code>
+        </div>
+
+        <div id="settingsStatus" class="hidden text-xs font-bold rounded-xl px-3.5 py-2.5"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <button onclick="resetToDefaultData()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-200 transition">
+            استعادة البيانات الافتراضية
+          </button>
+          <button onclick="saveAndFetchSheet()" id="saveSheetBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow hover:bg-emerald-700 active:scale-95 transition">
+            حفظ وتحديث البيانات
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">تم النسخ بنجاح</span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    const STORAGE_KEY_URL = 'khalil_compounding_csv_url';
+
+    // Default pre-loaded data from Khalil Pharmacies (works immediately out of the box)
+    const DEFAULT_ITEMS = [
+      {
+        code: '101305',
+        name: '1.1.4 One One Four مس للكالو وعين السمكة',
+        price: '90',
+        volume: '10cc',
+        ingredients: 'Salicylic Acid / Lactic Acid / Collodion',
+        use: 'علاج وإزالة الكالو وعين السمكة والسنط',
+        instructions: 'يُستخدم كمس موضعي بعد حمام ماء ساخن، مع حماية الجلد السليم المحيط بالفازلين.',
+        image: '',
+        notes: 'تجنب ملامسة الجلد الطبيعي السليم.'
+      },
+      {
+        code: '132310',
+        name: 'Bed Sores كريم قرح الفراش',
+        price: '180',
+        volume: '100gm',
+        ingredients: 'Murogel / B.CO / Cod Liver Oil / Fucidic / Talc in Cream',
+        use: 'دهان لعلاج والتئام قرح الفراش',
+        instructions: 'يُدهن موضعياً مرتين يومياً بعد تنظيف المنطقة جيداً.',
+        image: '',
+        notes: 'يُحفظ في الثلاجة.'
+      },
+      {
+        code: '132318',
+        name: 'G.T.N 0.2% كريم (Glyceryl Trinitrate)',
+        price: '80',
+        volume: '25gm',
+        ingredients: 'Glyceryl Trinitrate (Nitroglycerin) 0.2% in Cream',
+        use: 'لعلاج الشرخ الشرجي والبواسير الداخلية والخارجية',
+        instructions: 'يُستخدم حسب إرشادات الطبيب موضعياً.',
+        image: '',
+        notes: 'يوسع الأوعية الدموية وقد يسبب انخفاض ضغط الدم. لا يستخدم للحوامل أو مرضى الضغط المنخفض أو من يتناولون أدوية أخرى بها نيترات.'
+      },
+      {
+        code: '132311',
+        name: 'Cracked Heel تركيبة تشققات الكعبين',
+        price: '60',
+        volume: '40gm',
+        ingredients: 'Salicylic Acid / Urea 5gm in Cream',
+        use: 'علاج وتنعيم تشققات الكعبين الشديدة',
+        instructions: 'دهان للكعبين بعد حمام ماء دافئ وصنفرة مرة واحدة لمدة عشرة أيام.',
+        image: '',
+        notes: 'للاستخدام الخارجي فقط.'
+      },
+      {
+        code: '132319',
+        name: 'Hair Fall تركيبة تقوية ومنع سقوط الشعر',
+        price: '270',
+        volume: '100cc',
+        ingredients: 'Minoxidil 2% / Tr. Capsicum / Cantharides / Jaborandi / Aloe / Panthenol 10%',
+        use: 'تقوية بصيلات الشعر ومنع تساقطه وتحفيز الإنبات',
+        instructions: 'يُدهن مع التدليك اللطيف لفروة الرأس مساءً.',
+        image: '',
+        notes: 'يُرج جيداً قبل الاستخدام ويُحفظ بعيداً عن الحرارة.'
+      },
+      {
+        code: '132313',
+        name: 'For Alopecia دهان للثعلبة',
+        price: '200',
+        volume: '100cc',
+        ingredients: 'Tr. Cantharides / Capsicum / Jaborandi / Mel. 15% in Alc 70%',
+        use: 'علاج الثعلبة وفراغات الشعر',
+        instructions: 'دهان موضعياً مرتين يومياً على فراغات الشعر.',
+        image: '',
+        notes: 'تجنب ملامسة العينين.'
+      },
+      {
+        code: '132307',
+        name: 'Afiaa Acne تركيبة الحبوب لحسن عافية',
+        price: '200',
+        volume: '100cc',
+        ingredients: 'Menthol 0.5 / Resorcin 2.0 / Sulphur ppt 3.0 / Prednisolone 0.1 / Clindamycin 0.9 / Calamine Lotion',
+        use: 'علاج حب الشباب والحبوب الدهنية',
+        instructions: 'يُدهن على الحبوب مساءً قبل النوم.',
+        image: '',
+        notes: 'يُرج جيداً قبل الاستعمال.'
+      },
+      {
+        code: '132324',
+        name: 'Smoking Prep مضمضة للإقلاع عن التدخين',
+        price: '120',
+        volume: '200cc',
+        ingredients: 'AgNO3 0.15% / Aqua Mentha',
+        use: 'مضمضة مساعدة للإقلاع عن التدخين',
+        instructions: 'مضمضة كل 4 ساعات وقبل التدخين بربع ساعة.',
+        image: '',
+        notes: 'للمضمضة فقط – لا يُبلع.'
+      },
+      {
+        code: '101254',
+        name: 'KMnO4 1% برمنجنات البوتاسيوم',
+        price: '20',
+        volume: '100cc',
+        ingredients: 'Potassium Permanganate 1% Solution',
+        use: 'مطهر قوي ضد البكتيريا والفطريات',
+        instructions: 'للتخفيف 1/8000: ملعقة على لتر ماء دافئ للتطهير والتشطيف.',
+        image: '',
+        notes: 'يُستخدم مخففاً دائماً – للاستعمال الخارجي فقط.'
+      },
+      {
+        code: '101295',
+        name: 'Ichthyol Oint المرهم الأسود (اكتيول)',
+        price: '35',
+        volume: '20gm',
+        ingredients: 'Ichthammol (Ichthyol) in Ointment Base',
+        use: 'لعلاج الحبوب والدمامل والخراج عن طريق تفريغ الصديد',
+        instructions: 'توضع طبقة مناسبة على الدمل أو الخراج وتُغطى بقطعة شاش عند اللزوم.',
+        image: '',
+        notes: 'قد يترك بقعاً على الملابس.'
+      },
+      {
+        code: '155028',
+        name: 'Appetizer Prep شراب للنحافة بالكورتيزون',
+        price: '320',
+        volume: '250ml',
+        ingredients: 'Appetizer Preparation (With Cortisone)',
+        use: 'فاتح شهية وعلاج النحافة وزيادة الوزن للسن فوق 16 سنة',
+        instructions: 'ملعقة قبل الأكل بنصف ساعة 3 مرات يومياً.',
+        image: '',
+        notes: 'لا يُستخدم أكثر من 6 شهور، ويتم تقليل الجرعة بالتدريج عند التوقف تحت إشراف طبي.'
+      },
+      {
+        code: '155029',
+        name: 'Appetizer Prep شراب للنحافة بدون كورتيزون',
+        price: '300',
+        volume: '250ml',
+        ingredients: 'Appetizer Preparation (Without Cortisone)',
+        use: 'فاتح شهية وعلاج النحافة وزيادة الوزن للسن فوق 16 سنة',
+        instructions: 'ملعقة قبل الأكل بنصف ساعة 3 مرات يومياً.',
+        image: '',
+        notes: 'خالي من الكورتيزون.'
+      }
+    ];
+
+    let allItems = [...DEFAULT_ITEMS];
+    let filteredItems = [...DEFAULT_ITEMS];
+    let currentIndex = 0;
+
+    // DOM Elements
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const pillsContainer = document.getElementById('pillsContainer');
+    const showcaseArea = document.getElementById('showcaseArea');
+    const emptyState = document.getElementById('emptyState');
+    const dataSourceBadge = document.getElementById('dataSourceBadge');
+    const itemCountBadge = document.getElementById('itemCountBadge');
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUrl = localStorage.getItem(STORAGE_KEY_URL);
+      if (savedUrl) {
+        document.getElementById('csvUrlInput').value = savedUrl;
+        fetchGoogleSheet(savedUrl, true);
+      } else {
+        renderApp();
+      }
+    });
+
+    // Search filtering
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+      if (!query) {
+        filteredItems = [...allItems];
+      } else {
+        filteredItems = allItems.filter(item =>
+          (item.name || '').toLowerCase().includes(query) ||
+          (item.code || '').toLowerCase().includes(query) ||
+          (item.use || '').toLowerCase().includes(query) ||
+          (item.ingredients || '').toLowerCase().includes(query)
+        );
+      }
+      currentIndex = 0;
+      renderApp();
+    });
+
+    function clearSearch() {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      filteredItems = [...allItems];
+      currentIndex = 0;
+      renderApp();
+      searchInput.focus();
+    }
+
+    // Render pills and selected showcase
+    function renderApp() {
+      itemCountBadge.textContent = `${filteredItems.length} تركيبة`;
+
+      if (filteredItems.length === 0) {
+        pillsContainer.innerHTML = '';
+        showcaseArea.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      showcaseArea.classList.remove('hidden');
+
+      renderPills();
+      renderShowcase(filteredItems[currentIndex]);
+    }
+
+    function renderPills() {
+      pillsContainer.innerHTML = filteredItems.map((item, idx) => {
+        const isActive = idx === currentIndex;
+        const shortName = item.name.length > 26 ? item.name.slice(0, 26) + '…' : item.name;
+        return `
+          <button
+            onclick="selectItem(${idx})"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 border ${
+              isActive
+                ? 'bg-khalil-red text-white border-khalil-red shadow-md'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-khalil-navy hover:text-khalil-navy'
+            }"
+          >
+            <span class="opacity-75 font-mono ml-1">${escapeHtml(item.code)}</span>
+            ${escapeHtml(shortName)}
+          </button>
+        `;
+      }).join('');
+
+      // Scroll active pill into view
+      const activeBtn = pillsContainer.children[currentIndex];
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function selectItem(idx) {
+      currentIndex = idx;
+      renderPills();
+      renderShowcase(filteredItems[currentIndex]);
+    }
+
+    function navigateItem(direction) {
+      if (filteredItems.length === 0) return;
+      currentIndex = (currentIndex + direction + filteredItems.length) % filteredItems.length;
+      renderPills();
+      renderShowcase(filteredItems[currentIndex]);
+    }
+
+    function renderShowcase(item) {
+      // Restart animation
+      showcaseArea.classList.remove('showcase-animate');
+      void showcaseArea.offsetWidth;
+      showcaseArea.classList.add('showcase-animate');
+
+      document.getElementById('itemTitle').textContent = item.name || 'بدون اسم';
+      document.getElementById('itemPrice').textContent = item.price || '--';
+      document.getElementById('itemCode').textContent = item.code || '--';
+      document.getElementById('itemVolume').textContent = item.volume || 'غير محدد';
+      document.getElementById('itemIngredients').textContent = item.ingredients || 'غير مسجل بالشيت';
+      document.getElementById('itemUse').textContent = item.use || 'غير مسجل بالشيت';
+      document.getElementById('itemInstructions').textContent = item.instructions || 'حسب إرشادات الصيدلي أو الطبيب.';
+
+      const notesWrapper = document.getElementById('itemNotesWrapper');
+      const notesEl = document.getElementById('itemNotes');
+      if (item.notes && item.notes.trim()) {
+        notesEl.textContent = item.notes;
+        notesWrapper.classList.remove('hidden');
+      } else {
+        notesWrapper.classList.add('hidden');
+      }
+
+      // Image handling
+      const imgEl = document.getElementById('itemImage');
+      const placeholderEl = document.getElementById('imagePlaceholder');
+      if (item.image && item.image.trim().startsWith('http')) {
+        imgEl.src = item.image.trim();
+        imgEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+      } else {
+        handleImageError();
+      }
+    }
+
+    function handleImageError() {
+      document.getElementById('itemImage').classList.add('hidden');
+      document.getElementById('imagePlaceholder').classList.remove('hidden');
+    }
+
+    // One-click copy for Softek code (uses execCommand for broad compatibility)
+    function copyCode() {
+      const code = document.getElementById('itemCode').textContent.trim();
+      if (!code || code === '--') return;
+
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ الكود: ${code}`);
+        const btnText = document.getElementById('copyBtnText');
+        btnText.textContent = 'تم النسخ ✓';
+        setTimeout(() => { btnText.textContent = 'نسخ الكود'; }, 1500);
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // Settings Modal
+    function openSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function setSettingsStatus(msg, isError = false) {
+      const el = document.getElementById('settingsStatus');
+      el.textContent = msg;
+      el.className = `text-xs font-bold rounded-xl px-3.5 py-2.5 ${
+        isError ? 'bg-red-50 text-khalil-red border border-red-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+      }`;
+      el.classList.remove('hidden');
+    }
+
+    async function saveAndFetchSheet() {
+      const url = document.getElementById('csvUrlInput').value.trim();
+      if (!url) {
+        setSettingsStatus('يرجى إدخال رابط CSV صالح أولاً.', true);
+        return;
+      }
+      await fetchGoogleSheet(url, false);
+    }
+
+    function resetToDefaultData() {
+      localStorage.removeItem(STORAGE_KEY_URL);
+      document.getElementById('csvUrlInput').value = '';
+      allItems = [...DEFAULT_ITEMS];
+      filteredItems = [...DEFAULT_ITEMS];
+      currentIndex = 0;
+      dataSourceBadge.textContent = 'بيانات افتراضية مدمجة';
+      setSettingsStatus('تمت استعادة البيانات الافتراضية بنجاح.');
+      renderApp();
+    }
+
+    async function fetchGoogleSheet(url, silent) {
+      const saveBtn = document.getElementById('saveSheetBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جاري التحميل...';
+
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('تعذر الوصول إلى الرابط');
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+
+        if (parsed.length < 2) throw new Error('الملف لا يحتوي على بيانات كافية');
+
+        const headers = parsed[0].map(h => h.trim());
+        const findCol = (keywords) => headers.findIndex(h => keywords.some(k => h.includes(k)));
+
+        const idxCode = findCol(['الكود', 'code', 'كود']);
+        const idxName = findCol(['الاسم', 'name', 'اسم']);
+        const idxPrice = findCol(['السعر', 'price', 'سعر']);
+        const idxVolume = findCol(['الحجم', 'volume', 'حجم']);
+        const idxIng = findCol(['المكونات', 'ingredients', 'مكونات']);
+        const idxUse = findCol(['الاستخدام', 'use', 'استخدام']);
+        const idxInst = findCol(['التعليمات', 'instructions', 'تعليمات']);
+        const idxImg = findCol(['رابط_الصورة', 'الصورة', 'image', 'صورة']);
+        const idxNotes = findCol(['ملاحظات', 'notes', 'تحذير']);
+
+        const items = parsed.slice(1)
+          .filter(row => row.some(cell => cell && cell.trim()))
+          .map(row => ({
+            code: idxCode >= 0 ? (row[idxCode] || '').trim() : '',
+            name: idxName >= 0 ? (row[idxName] || '').trim() : 'تركيبة بدون اسم',
+            price: idxPrice >= 0 ? (row[idxPrice] || '').trim() : '--',
+            volume: idxVolume >= 0 ? (row[idxVolume] || '').trim() : '',
+            ingredients: idxIng >= 0 ? (row[idxIng] || '').trim() : '',
+            use: idxUse >= 0 ? (row[idxUse] || '').trim() : '',
+            instructions: idxInst >= 0 ? (row[idxInst] || '').trim() : '',
+            image: idxImg >= 0 ? (row[idxImg] || '').trim() : '',
+            notes: idxNotes >= 0 ? (row[idxNotes] || '').trim() : ''
+          }));
+
+        if (items.length === 0) throw new Error('لم يتم العثور على صفوف صالحة');
+
+        localStorage.setItem(STORAGE_KEY_URL, url);
+        allItems = items;
+        filteredItems = [...items];
+        currentIndex = 0;
+        dataSourceBadge.textContent = 'متصل بجوجل شيت (مباشر)';
+        renderApp();
+
+        if (!silent) {
+          setSettingsStatus(`تم تحميل ${items.length} تركيبة بنجاح من جوجل شيت.`);
+          showToast(`تم تحديث ${items.length} تركيبة`);
+        }
+      } catch (err) {
+        if (!silent) {
+          setSettingsStatus(`حدث خطأ: ${err.message}. تأكد من نشر الشيت بصيغة CSV.`, true);
+        }
+        renderApp();
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'حفظ وتحديث البيانات';
+      }
+    }
+
+    // Simple robust CSV parser supporting quoted fields & commas inside quotes
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    // Basic HTML escape for safety
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('settingsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'settingsModal') closeSettingsModal();
+    });
+
+    // Keyboard navigation (Left/Right arrows)
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement === searchInput || !document.getElementById('settingsModal').classList.contains('hidden')) return;
+      if (e.key === 'ArrowLeft') navigateItem(1);
+      if (e.key === 'ArrowRight') navigateItem(-1);
+    });
+  </script>
+</body>
+</html>
