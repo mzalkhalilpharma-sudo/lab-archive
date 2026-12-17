@@ -479,8 +479,9 @@
   <!-- ===================== JAVASCRIPT ===================== -->
   <script>
     const STORAGE_KEY_URL = 'khalil_compounding_csv_url';
+    const DEFAULT_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTqA45tGSSJ7R-TRloI5XBNKw1Aa7q0yP3VsrrTWSFzlyQoucbDrBNItnrZ30ZXJeBWiTOo4LO351JB/pub?gid=0&single=true&output=csv';
 
-    // Default pre-loaded data from Khalil Pharmacies (works immediately out of the box)
+    // Default pre-loaded data from Khalil Pharmacies (fallback if offline/CORS error)
     const DEFAULT_ITEMS = [
       {
         code: '101305',
@@ -631,13 +632,10 @@
 
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
-      const savedUrl = localStorage.getItem(STORAGE_KEY_URL);
-      if (savedUrl) {
-        document.getElementById('csvUrlInput').value = savedUrl;
-        fetchGoogleSheet(savedUrl, true);
-      } else {
-        renderApp();
-      }
+      const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || DEFAULT_SHEET_CSV_URL;
+      document.getElementById('csvUrlInput').value = savedUrl;
+      renderApp();
+      fetchGoogleSheet(savedUrl, true);
     });
 
     // Search filtering
@@ -824,13 +822,9 @@
 
     function resetToDefaultData() {
       localStorage.removeItem(STORAGE_KEY_URL);
-      document.getElementById('csvUrlInput').value = '';
-      allItems = [...DEFAULT_ITEMS];
-      filteredItems = [...DEFAULT_ITEMS];
-      currentIndex = 0;
-      dataSourceBadge.textContent = 'بيانات افتراضية مدمجة';
-      setSettingsStatus('تمت استعادة البيانات الافتراضية بنجاح.');
-      renderApp();
+      document.getElementById('csvUrlInput').value = DEFAULT_SHEET_CSV_URL;
+      setSettingsStatus('جاري إعادة الاتصال بالرابط الافتراضي...');
+      fetchGoogleSheet(DEFAULT_SHEET_CSV_URL, false);
     }
 
     async function fetchGoogleSheet(url, silent) {
